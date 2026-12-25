@@ -196,3 +196,11 @@ Restart the server after changing `.env`, `config.yaml`, or `config.local.yaml`.
 ```
 
 Covers Markdown cleaning, PDF/EPUB/DOCX/RST/HTML/TXT conversion, chunking, SSRF guards, hybrid BM25 + vector RRF search, reindexing, the loopback-only Nano WebSocket bridge, cloud category exclusions, MCP Streamable HTTP (`401` / `421` / tool round-trip), and the Gemini API tool-call cap.
+
+---
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — see [LICENSE](LICENSE).
+
+Third-party books and documentation referenced in `catalog/sources.yaml` are not bundled in this repository and remain under their own respective licenses.

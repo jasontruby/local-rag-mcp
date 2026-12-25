@@ -1,0 +1,508 @@
+# Curated Free & Open-License Starter Catalog
+# Nothing is downloaded automatically until you pull an item, category, or batch
+# via CLI (`python -m raglib.cli catalog pull ...`) or the Web UI Catalog tab.
+#
+# fetch_type options:
+#   - direct:           Downloads a single PDF, EPUB, HTML, MD, or TXT file directly
+#   - crawl:            Politely crawls HTML pages under `allowed_prefix` (up to `max_pages`)
+#   - github_raw_list:  Downloads and merges raw Markdown/HTML files listed in `subpaths`
+
+sources:
+  # =========================================================================
+  # 1. Core Programming Languages (Python, JS/TS, Rust, Go, C/C++)
+  # =========================================================================
+  - id: python-tutorial-official
+    title: "The Python Tutorial (Python 3)"
+    category: programming-languages
+    fetch_type: crawl
+    url: "https://docs.python.org/3/tutorial/index.html"
+    allowed_prefix: "https://docs.python.org/3/tutorial/"
+    max_pages: 20
+    format: html
+    author: "Python Software Foundation"
+    license: "PSF-2.0"
+    tags: [python, official, tutorial]
+    description: "Official Python 3 tutorial covering syntax, data structures, modules, errors, classes, and stdlib."
+
+  - id: rust-book
+    title: "The Rust Programming Language"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://doc.rust-lang.org/book/print.html"
+    format: html
+    author: "Steve Klabnik & Carol Nichols"
+    license: "MIT / Apache-2.0"
+    tags: [rust, systems, official, book]
+    description: "Complete official Rust book in a single clean printable HTML page."
+
+  - id: rust-reference
+    title: "The Rust Reference"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://doc.rust-lang.org/reference/print.html"
+    format: html
+    author: "Rust Project Developers"
+    license: "MIT / Apache-2.0"
+    tags: [rust, reference, spec]
+    description: "Primary reference manual for the Rust language in one searchable HTML document."
+
+  - id: go-language-spec
+    title: "The Go Programming Language Specification"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://go.dev/ref/spec"
+    format: html
+    author: "Go Team"
+    license: "BSD-3-Clause"
+    tags: [go, golang, spec, official]
+    description: "Complete official specification of the Go programming language."
+
+  - id: effective-go
+    title: "Effective Go"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://go.dev/doc/effective_go"
+    format: html
+    author: "Go Team"
+    license: "BSD-3-Clause"
+    tags: [go, golang, idioms, guide]
+    description: "Idiomatic Go patterns covering formatting, control flow, interfaces, and concurrency."
+
+  - id: eloquent-javascript-4e
+    title: "Eloquent JavaScript (4th Edition)"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://eloquentjavascript.net/Eloquent_JavaScript_small.pdf"
+    format: pdf
+    author: "Marijn Haverbeke"
+    license: "CC BY-NC 3.0"
+    tags: [javascript, web, textbook]
+    description: "Modern introduction to JavaScript programming, DOM, async, and Node.js."
+
+  - id: typescript-handbook
+    title: "The TypeScript Handbook (Core Chapters)"
+    category: programming-languages
+    fetch_type: github_raw_list
+    url: "https://github.com/microsoft/TypeScript-Website"
+    format: md
+    author: "Microsoft TypeScript Team"
+    license: "CC BY 4.0"
+    tags: [typescript, javascript, handbook, official]
+    description: "Core TypeScript handbook chapters pulled directly from Microsoft's official Markdown repo."
+    subpaths:
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/The%20Handbook.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Basics.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Everyday%20Types.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Narrowing.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/More%20on%20Functions.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Object%20Types.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Type%20Manipulation/Generics.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Classes.md"
+      - "https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/handbook-v2/Modules.md"
+
+  - id: gnu-c-intro-and-ref
+    title: "GNU C Language Introduction and Reference Manual"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://www.gnu.org/software/c-intro-and-ref/manual/html_mono/c-intro-and-ref.html"
+    format: html
+    author: "Richard Stallman & Trevis Rothwell"
+    license: "GFDL-1.3+"
+    tags: [c, systems, gnu, manual]
+    description: "Official GNU single-page manual covering C language fundamentals and reference."
+    notes: "www.gnu.org timed out during verification on 2026-12-24; retry later or upload local HTML/PDF."
+
+  - id: cpp-core-guidelines
+    title: "C++ Core Guidelines"
+    category: programming-languages
+    fetch_type: direct
+    url: "https://raw.githubusercontent.com/isocpp/CppCoreGuidelines/master/CppCoreGuidelines.md"
+    format: md
+    author: "Bjarne Stroustrup & Herb Sutter"
+    license: "MIT"
+    tags: [cpp, c++, guidelines, best-practices]
+    description: "Comprehensive modern C++ guidelines maintained by Bjarne Stroustrup and Herb Sutter."
+
+  - id: think-python-3e
+    title: "Think Python (3rd Edition)"
+    category: programming-languages
+    fetch_type: crawl
+    url: "https://allendowney.github.io/ThinkPython/index.html"
+    allowed_prefix: "https://allendowney.github.io/ThinkPython/"
+    max_pages: 25
+    format: html
+    author: "Allen B. Downey"
+    license: "CC BY-NC-SA 4.0"
+    tags: [python, textbook, cs1]
+    description: "Free textbook introducing Python and computer science fundamentals."
+
+  # =========================================================================
+  # 2. CS & Math Textbooks (OpenStax, MIT OCW, Algorithms, Proof, OS)
+  # =========================================================================
+  - id: mit-math-for-cs
+    title: "Mathematics for Computer Science (MIT 6.042J)"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf"
+    format: pdf
+    author: "Eric Lehman, F. Thomson Leighton, Albert R. Meyer"
+    license: "CC BY-NC-SA 4.0"
+    tags: [math, discrete-math, proofs, mit-ocw, textbook]
+    description: "MIT's classic discrete math, proofs, graph theory, and probability textbook."
+
+  - id: book-of-proof
+    title: "Book of Proof (3rd Edition)"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://richardhammack.github.io/BookOfProof/Main.pdf"
+    format: pdf
+    author: "Richard Hammack"
+    license: "CC BY-ND 4.0"
+    tags: [math, proofs, logic, sets, textbook]
+    description: "Clear introduction to mathematical proof techniques, logic, sets, and functions."
+
+  - id: open-data-structures-python
+    title: "Open Data Structures (Python Edition)"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://opendatastructures.org/ods-python.pdf"
+    format: pdf
+    author: "Pat Morin"
+    license: "CC BY 2.5 CA"
+    tags: [algorithms, data-structures, python, textbook]
+    description: "Open textbook on lists, stacks, queues, trees, hash tables, heaps, and graphs."
+
+  - id: open-data-structures-cpp
+    title: "Open Data Structures (C++ Edition)"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://opendatastructures.org/ods-cpp.pdf"
+    format: pdf
+    author: "Pat Morin"
+    license: "CC BY 2.5 CA"
+    tags: [algorithms, data-structures, cpp, textbook]
+    description: "C++ edition of Open Data Structures."
+
+  - id: openstax-calculus-1
+    title: "OpenStax Calculus Volume 1"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://openstax.org/details/books/calculus-volume-1"
+    format: html
+    author: "OpenStax (Rice University)"
+    license: "CC BY 4.0"
+    tags: [math, calculus, openstax, textbook]
+    description: "Download page for OpenStax Calculus Vol 1 PDF (upload the PDF after downloading from OpenStax)."
+    notes: "OpenStax serves PDF downloads through its book details page; save PDF and upload or replace URL with direct PDF."
+
+  - id: openstax-intro-cs
+    title: "OpenStax Introduction to Computer Science"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://openstax.org/details/books/introduction-computer-science"
+    format: html
+    author: "OpenStax (Rice University)"
+    license: "CC BY 4.0"
+    tags: [computer-science, openstax, textbook]
+    description: "Download page for OpenStax Introduction to Computer Science PDF."
+    notes: "OpenStax serves PDF downloads through its book details page; save PDF and upload if the page returns HTML only."
+
+  - id: think-stats-2e
+    title: "Think Stats (Probability & Statistics for Programmers)"
+    category: cs-math-textbooks
+    fetch_type: crawl
+    url: "https://allendowney.github.io/ThinkStats/index.html"
+    allowed_prefix: "https://allendowney.github.io/ThinkStats/"
+    max_pages: 22
+    format: html
+    author: "Allen B. Downey"
+    license: "CC BY-NC-SA 4.0"
+    tags: [statistics, probability, python, textbook]
+    description: "Hands-on probability and statistics textbook implemented in Python."
+
+  - id: sicp-web
+    title: "Structure and Interpretation of Computer Programs (SICP)"
+    category: cs-math-textbooks
+    fetch_type: crawl
+    url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"
+    allowed_prefix: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/"
+    max_pages: 35
+    format: html
+    author: "Harold Abelson & Gerald Jay Sussman"
+    license: "CC BY-SA 4.0"
+    tags: [computer-science, scheme, compilers, mit, classic]
+    description: "MIT classic covering abstraction, state, modularity, and metalinguistic interpreters."
+
+  - id: ostep-index
+    title: "Operating Systems: Three Easy Pieces (OSTEP) — Index"
+    category: cs-math-textbooks
+    fetch_type: direct
+    url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    format: html
+    author: "Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau"
+    license: "Free Academic Text"
+    tags: [operating-systems, systems, virtualization, concurrency, persistence]
+    description: "Chapter index for OSTEP (download individual chapter PDFs or add URLs via Add Source)."
+    notes: "OSTEP publishes individual chapter PDFs from this index page."
+
+  # =========================================================================
+  # 3. Systems, CLI & Networking Manuals (GNU, Git, SQLite, RFCs, Sockets)
+  # =========================================================================
+  - id: pro-git-2e
+    title: "Pro Git (2nd Edition)"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://github.com/progit/progit2/releases/latest/download/progit.pdf"
+    format: pdf
+    author: "Scott Chacon & Ben Straub"
+    license: "CC BY-NC-SA 3.0"
+    tags: [git, version-control, cli, book]
+    description: "The official comprehensive Git book covering internals, branching, and workflows."
+
+  - id: gnu-bash-manual
+    title: "GNU Bash Reference Manual"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://tiswww.case.edu/php/chet/bash/bashref.html"
+    format: html
+    author: "Chet Ramey & Brian Fox"
+    license: "GFDL-1.3+"
+    tags: [bash, shell, cli, linux, gnu]
+    description: "Official single-page GNU Bash Reference Manual (maintainer mirror at Case Western)."
+
+  - id: gnu-coreutils-manual
+    title: "GNU Coreutils Manual"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+    format: html
+    author: "GNU Project"
+    license: "GFDL-1.3+"
+    tags: [linux, unix, cli, coreutils, gnu]
+    description: "Reference for standard GNU file, shell, and text utilities (ls, cp, sort, cut, etc.)."
+
+  - id: gnu-make-manual
+    title: "GNU Make Manual"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.gnu.org/software/make/manual/make.html"
+    format: html
+    author: "Richard Stallman, Roland McGrath, Paul Smith"
+    license: "GFDL-1.3+"
+    tags: [make, build-systems, cli, gnu]
+    description: "Official GNU Make reference covering Makefiles, rules, variables, and functions."
+
+  - id: gnu-sed-manual
+    title: "GNU sed Manual"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.gnu.org/software/sed/manual/sed.html"
+    format: html
+    author: "GNU Project"
+    license: "GFDL-1.3+"
+    tags: [sed, regex, cli, gnu]
+    description: "Official stream editor manual for GNU sed."
+
+  - id: gnu-gawk-manual
+    title: "GNU Awk User's Guide"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.gnu.org/software/gawk/manual/gawk.html"
+    format: html
+    author: "Arnold Robbins"
+    license: "GFDL-1.3+"
+    tags: [awk, text-processing, cli, gnu]
+    description: "Complete official guide and reference for GNU Awk."
+
+  - id: sqlite-sql-docs
+    title: "SQLite SQL Language Reference"
+    category: systems-cli-networking
+    fetch_type: crawl
+    url: "https://www.sqlite.org/lang.html"
+    allowed_prefix: "https://www.sqlite.org/lang"
+    max_pages: 30
+    format: html
+    author: "SQLite Consortium"
+    license: "Public Domain"
+    tags: [sqlite, sql, database, fts5]
+    description: "Official SQLite SQL syntax, expressions, pragmas, window functions, and CTE docs."
+
+  - id: rfc-9110-http-semantics
+    title: "RFC 9110: HTTP Semantics"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc9110.txt"
+    format: txt
+    author: "R. Fielding, M. Nottingham, J. Reschke"
+    license: "IETF Trust"
+    tags: [http, networking, rfc, spec]
+    description: "Core HTTP semantics specification (methods, headers, status codes, caching, content negotiation)."
+
+  - id: rfc-9112-http-11
+    title: "RFC 9112: HTTP/1.1"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc9112.txt"
+    format: txt
+    author: "R. Fielding, M. Nottingham, J. Reschke"
+    license: "IETF Trust"
+    tags: [http, networking, rfc, spec]
+    description: "HTTP/1.1 message syntax, routing, and connection management."
+
+  - id: rfc-9293-tcp
+    title: "RFC 9293: Transmission Control Protocol (TCP)"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc9293.txt"
+    format: txt
+    author: "W. Eddy (Ed.)"
+    license: "IETF Trust"
+    tags: [tcp, networking, rfc, spec]
+    description: "Consolidated modern TCP protocol specification."
+
+  - id: rfc-1035-dns
+    title: "RFC 1035: Domain Names (DNS)"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc1035.txt"
+    format: txt
+    author: "P. Mockapetris"
+    license: "IETF Trust"
+    tags: [dns, networking, rfc, spec]
+    description: "Foundational DNS implementation and specification RFC."
+
+  - id: rfc-8259-json
+    title: "RFC 8259: The JSON Data Interchange Format"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc8259.txt"
+    format: txt
+    author: "T. Bray (Ed.)"
+    license: "IETF Trust"
+    tags: [json, serialization, rfc, spec]
+    description: "Concise official JSON syntax and interoperability specification."
+
+  - id: beej-network-programming
+    title: "Beej's Guide to Network Programming"
+    category: systems-cli-networking
+    fetch_type: direct
+    url: "https://beej.dev/guide/bgnet/html/split-wide/index.html"
+    format: html
+    author: "Brian 'Beej Jorgensen' Hall"
+    license: "CC BY-NC-ND 3.0"
+    tags: [networking, sockets, c, guide]
+    description: "Approachable guide to BSD sockets and network programming."
+    notes: "beej.dev timed out during verification on 2026-12-24; retry later or fetch from github.com/beejjorgensen/bgnet."
+
+  # =========================================================================
+  # 4. Web Standards & Dev Docs (MDN, W3C, OAuth/JWT, 12-Factor)
+  # =========================================================================
+  - id: mdn-javascript-guide
+    title: "MDN JavaScript Guide"
+    category: web-standards-docs
+    fetch_type: github_raw_list
+    url: "https://github.com/mdn/content"
+    format: md
+    author: "MDN Contributors"
+    license: "CC BY-SA 2.5"
+    tags: [javascript, mdn, web, official]
+    description: "Core MDN JavaScript Guide pulled directly from official mdn/content Markdown."
+    subpaths:
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/grammar_and_types/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/control_flow_and_error_handling/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/loops_and_iteration/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/functions/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/working_with_objects/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/using_classes/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/using_promises/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/modules/index.md"
+
+  - id: mdn-http-guide
+    title: "MDN HTTP Guide"
+    category: web-standards-docs
+    fetch_type: github_raw_list
+    url: "https://github.com/mdn/content"
+    format: md
+    author: "MDN Contributors"
+    license: "CC BY-SA 2.5"
+    tags: [http, mdn, web, headers, cors]
+    description: "MDN guides on HTTP overview, messages, headers, CORS, cookies, and caching."
+    subpaths:
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/overview/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/messages/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/cors/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/cookies/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/caching/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/authentication/index.md"
+
+  - id: mdn-css-layout-guides
+    title: "MDN CSS Layout & Core Concepts"
+    category: web-standards-docs
+    fetch_type: github_raw_list
+    url: "https://github.com/mdn/content"
+    format: md
+    author: "MDN Contributors"
+    license: "CC BY-SA 2.5"
+    tags: [css, mdn, web, layout, grid, flexbox]
+    description: "Core MDN CSS box model, cascade, flexbox, grid, and custom properties guides."
+    subpaths:
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/cascade/introduction/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/box_model/introduction/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/flexible_box_layout/basic_concepts/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/grid_layout/basic_concepts/index.md"
+      - "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/css/guides/cascading_variables/using_custom_properties/index.md"
+
+  - id: w3c-wcag-22
+    title: "W3C WCAG 2.2 (Web Content Accessibility Guidelines)"
+    category: web-standards-docs
+    fetch_type: direct
+    url: "https://www.w3.org/TR/WCAG22/"
+    format: html
+    author: "W3C"
+    license: "W3C Document License"
+    tags: [accessibility, a11y, w3c, spec, web]
+    description: "Official W3C Recommendation for web accessibility guidelines."
+
+  - id: w3c-wai-aria-12
+    title: "W3C WAI-ARIA 1.2 Specification"
+    category: web-standards-docs
+    fetch_type: direct
+    url: "https://www.w3.org/TR/wai-aria-1.2/"
+    format: html
+    author: "W3C"
+    license: "W3C Document License"
+    tags: [aria, accessibility, w3c, spec, web]
+    description: "Accessible Rich Internet Applications roles, states, and properties specification."
+
+  - id: rfc-6749-oauth2
+    title: "RFC 6749: The OAuth 2.0 Authorization Framework"
+    category: web-standards-docs
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc6749.txt"
+    format: txt
+    author: "D. Hardt (Ed.)"
+    license: "IETF Trust"
+    tags: [oauth2, auth, security, rfc, web]
+    description: "Foundational OAuth 2.0 authorization framework specification."
+
+  - id: rfc-7519-jwt
+    title: "RFC 7519: JSON Web Token (JWT)"
+    category: web-standards-docs
+    fetch_type: direct
+    url: "https://www.rfc-editor.org/rfc/rfc7519.txt"
+    format: txt
+    author: "M. Jones, J. Bradley, N. Sakimura"
+    license: "IETF Trust"
+    tags: [jwt, auth, security, rfc, web]
+    description: "Official JSON Web Token claims, structure, and security specification."
+
+  - id: twelve-factor-app
+    title: "The Twelve-Factor App"
+    category: web-standards-docs
+    fetch_type: direct
+    url: "https://12factor.net/"
+    format: html
+    author: "Adam Wiggins / Heroku"
+    license: "MIT"
+    tags: [architecture, web, devops, best-practices]
+    description: "Concise methodology for building scalable, maintainable web software."

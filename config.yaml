@@ -1,0 +1,104 @@
+# Local RAG MCP configuration
+# Override paths anytime with env vars: LIBRARY_ROOT, LIBRARY_DATA_DIR, LIBRARY_CONFIG
+# Put machine-specific values (like your real Tailscale hostname) in gitignored config.local.yaml
+
+paths:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  markdown_dir: "data/markdown"
+  staging_dir: "data/staging"
+  manifest_path: "data/manifest.json"
+  db_path: "data/rag.sqlite"
+  catalog_path: "catalog/sources.yaml"
+
+converter:
+  # Optional explicit path to Calibre's ebook-convert executable (auto-detected if null)
+  calibre_path: null
+  # Clean up raw temporary extraction files in staging
+  cleanup_staging: true
+  # Max upload size in megabytes
+  max_upload_mb: 250
+  # Keep original uploaded/downloaded files under data/raw/<category>/
+  keep_raw: true
+
+fetcher:
+  timeout_seconds: 60
+  max_download_mb: 250
+  max_retries: 3
+  user_agent: "LocalRAGLibrary/1.0 (+personal local knowledge base)"
+  # For HTML doc-site crawls (when enabled per-source or via UI/CLI)
+  default_crawl_max_pages: 40
+  default_crawl_delay_seconds: 0.4
+
+chunking:
+  # Tuned for tiny LLMs like Chrome Gemini Nano (~2K-6K token context window)
+  target_tokens: 400
+  max_tokens: 550
+  min_tokens: 80
+  overlap_tokens: 60
+  # Prefix each chunk with its heading breadcrumb (e.g. "Chapter 3 > Loops")
+  include_breadcrumb: true
+
+embeddings:
+  # "auto" tries fastembed -> ollama -> none (BM25-only gracefully)
+  # Explicit options: "fastembed", "ollama", "none"
+  provider: "auto"
+  fastembed_model: "BAAI/bge-small-en-v1.5"
+  ollama_url: "http://127.0.0.1:11434"
+  ollama_model: "nomic-embed-text"
+  batch_size: 32
+
+retrieval:
+  default_top_k: 5
+  # Reciprocal Rank Fusion smoothing constant
+  rrf_k: 60
+  bm25_candidates: 30
+  vector_candidates: 30
+  # Reserve prompt tokens for system instructions + user question + answer
+  default_context_token_budget: 2200
+
+llm:
+  # Browser defaults (Chrome Built-in AI LanguageModel is primary)
+  ollama_url: "http://127.0.0.1:11434"
+  ollama_default_model: "llama3.2:3b"
+
+server:
+  host: "127.0.0.1"
+  port: 8765
+
+mcp:
+  # Mounted at /mcp inside the FastAPI server (tailnet-only via tailscale serve)
+  enabled: true
+  # Allowed Host headers for DNS-rebinding protection.
+  # Add your real Tailscale MagicDNS hostname in config.local.yaml (gitignored) or MCP_ALLOWED_HOSTS env var.
+  allowed_hosts:
+    - "127.0.0.1"
+    - "127.0.0.1:*"
+    - "localhost"
+    - "localhost:*"
+    - "[::1]"
+    - "[::1]:*"
+    # - "your-host.your-tailnet.ts.net"
+    # - "your-host.your-tailnet.ts.net:*"
+  # Optional bearer token env var name (set MCP_BEARER_TOKEN in env/.env to require auth on /mcp)
+  bearer_token_env: "MCP_BEARER_TOKEN"
+  # Max chunks returned by a single read_document_chunks call
+  max_read_chunks: 10
+  # Default base URL used by `stdio` MCP mode to reuse the running server's warm embedder
+  local_api_url: "http://127.0.0.1:8765"
+
+gemini_api:
+  # Never store API keys in config.yaml; set GEMINI_API_KEY in env or .env
+  api_key_env: "GEMINI_API_KEY"
+  # Configurable so model upgrades don't require code edits
+  default_model: "gemini-2.5-pro"
+  available_models:
+    - "gemini-2.5-pro"
+    - "gemini-2.5-flash"
+  # Hard cap on tool-calling rounds per question (prevents runaway loops/cost)
+  max_tool_calls: 5
+  # Exclude sensitive/private categories from cloud Gemini API tool access by default
+  # Remove "custom" here only if you want your personal uploads/URLs sent to Gemini API
+  cloud_exclude_categories:
+    - "custom"
+  temperature: 0.2

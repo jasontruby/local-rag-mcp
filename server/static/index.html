@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local RAG Library — Chrome Gemini Nano</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">LR</div>
+        <div>
+          <h1>Local RAG Library</h1>
+          <p class="subtitle">local-rag-mcp &middot; Offline Markdown</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <button type="button" class="nav-btn active" data-view="ask">Ask &amp; Search</button>
+        <button type="button" class="nav-btn" data-view="catalog">Catalog</button>
+        <button type="button" class="nav-btn" data-view="add">Add Source</button>
+        <button type="button" class="nav-btn" data-view="library">Library</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="stat-row"><span>Documents</span><strong id="stat-docs">0</strong></div>
+        <div class="stat-row"><span>Chunks</span><strong id="stat-chunks">0</strong></div>
+        <div class="stat-row"><span>Vectors</span><strong id="stat-vectors">0</strong></div>
+        <div class="stat-row"><span>Catalog items</span><strong id="stat-catalog">0</strong></div>
+      </div>
+
+      <div class="sidebar-card status-card">
+        <div class="status-line">
+          <span class="dot" id="nano-dot"></span>
+          <span id="nano-label">Checking Chrome AI&hellip;</span>
+        </div>
+        <button type="button" id="btn-download-nano" class="btn btn-sm btn-primary hidden">
+          Prepare Gemini Nano
+        </button>
+        <div class="status-line small">
+          <span class="dot" id="bridge-dot"></span>
+          <span id="bridge-label">PC Nano Bridge&hellip;</span>
+        </div>
+        <a id="worker-link" href="/worker" class="btn btn-sm btn-ghost hidden">Open Nano Worker Tab</a>
+        <div class="status-line small">
+          <span class="dot" id="mcp-dot"></span>
+          <span id="mcp-label">MCP /mcp&hellip;</span>
+        </div>
+        <div class="status-line small">
+          <span class="dot" id="gemini-dot"></span>
+          <span id="gemini-label">Gemini API&hellip;</span>
+        </div>
+        <div class="status-line small">
+          <span class="dot" id="embed-dot"></span>
+          <span id="embed-label">Embeddings&hellip;</span>
+        </div>
+        <div class="status-line small">
+          <span class="dot" id="calibre-dot"></span>
+          <span id="calibre-label">Calibre&hellip;</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ASK & SEARCH -->
+      <section id="view-ask" class="view active">
+        <header class="view-header">
+          <div>
+            <h2>Ask &amp; Search</h2>
+            <p>Hybrid BM25 + vector retrieval packed cleanly for Gemini Nano&rsquo;s token budget.</p>
+          </div>
+          <div class="header-actions">
+            <label class="inline-field">
+              <span>LLM</span>
+              <select id="llm-engine">
+                <option value="nano">Chrome Gemini Nano (this device)</option>
+                <option value="nano-bridge">PC Gemini Nano (via Bridge)</option>
+                <option value="gemini-api">Gemini Pro (API + Tools)</option>
+                <option value="ollama">Ollama Fallback</option>
+                <option value="none">Retrieval Only</option>
+              </select>
+            </label>
+            <select id="gemini-model" class="hidden" aria-label="Gemini API model"></select>
+            <select id="ollama-model" class="hidden" aria-label="Ollama model"></select>
+          </div>
+        </header>
+
+        <form id="ask-form" class="card ask-box">
+          <label for="ask-input" class="sr-only">Ask a question or search term</label>
+          <textarea
+            id="ask-input"
+            rows="3"
+            placeholder="Ask a question across your textbooks, manuals, and language docs&hellip;"
+            required
+          ></textarea>
+          <div class="ask-controls">
+            <label class="inline-field">
+              <span>Category</span>
+              <select id="ask-category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label class="inline-field">
+              <span>Mode</span>
+              <select id="ask-mode">
+                <option value="hybrid">Hybrid (RRF)</option>
+                <option value="bm25">BM25 Keyword</option>
+                <option value="vector">Vector Semantic</option>
+              </select>
+            </label>
+            <label class="inline-field">
+              <span>Top K</span>
+              <input id="ask-topk" type="number" min="1" max="15" value="5" class="num-input" />
+            </label>
+            <label class="inline-field">
+              <span>Budget</span>
+              <input id="ask-budget" type="number" min="400" max="8000" step="100" value="2200" class="num-input" />
+              <span class="muted">tok</span>
+            </label>
+            <div class="spacer"></div>
+            <button type="button" id="btn-stop" class="btn btn-ghost hidden">Stop</button>
+            <button type="button" id="btn-reset-session" class="btn btn-ghost">Reset Session</button>
+            <button type="submit" id="btn-ask" class="btn btn-primary">Search &amp; Ask</button>
+          </div>
+        </form>
+
+        <div id="answer-panel" class="card hidden">
+          <div class="panel-head">
+            <h3>Answer</h3>
+            <div class="meta-pills">
+              <span id="answer-engine-pill" class="pill">—</span>
+              <span id="answer-quota-pill" class="pill hidden">Tokens: —</span>
+              <button type="button" id="btn-copy-prompt" class="btn btn-sm btn-ghost">Copy Prompt</button>
+            </div>
+          </div>
+          <div id="tool-trace" class="tool-trace hidden"></div>
+          <div id="answer-output" class="answer-body"></div>
+        </div>
+
+        <div id="hits-panel" class="hidden">
+          <div class="panel-head">
+            <h3>Retrieved Context (<span id="hits-count">0</span> chunks &middot; <span id="hits-tokens">0</span> tokens)</h3>
+            <span id="hits-embed-status" class="muted small"></span>
+          </div>
+          <div id="hits-list" class="hits-list"></div>
+        </div>
+
+        <div id="ask-empty" class="empty-state card">
+          <h3>Ready when you are</h3>
+          <p>Your library starts catalog-only (no automatic downloads). Head to <strong>Catalog</strong> to pull open-license books and manuals, or <strong>Add Source</strong> to upload PDFs, EPUBs, MOBIs, DOCX, TXT, MD, or web URLs.</p>
+        </div>
+      </section>
+
+      <!-- CATALOG -->
+      <section id="view-catalog" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Open-License Catalog</h2>
+            <p>Curated free textbooks, manuals, and specs across all 4 categories. Nothing downloads until you pull it.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="btn-catalog-check" class="btn btn-ghost">Check URLs</button>
+            <button type="button" id="btn-catalog-pull-cat" class="btn btn-secondary">Pull Filtered Category</button>
+            <button type="button" id="btn-catalog-pull-all" class="btn btn-primary">Pull All Unpulled</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input id="catalog-filter-text" type="search" placeholder="Filter catalog by title, author, tag&hellip;" />
+          <select id="catalog-filter-cat">
+            <option value="">All categories</option>
+          </select>
+          <select id="catalog-filter-status">
+            <option value="">All statuses</option>
+            <option value="not_pulled">Not pulled</option>
+            <option value="indexed">Indexed</option>
+          </select>
+        </div>
+
+        <div id="catalog-list" class="card-grid"></div>
+      </section>
+
+      <!-- ADD SOURCE -->
+      <section id="view-add" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Add Source</h2>
+            <p>Convert local documents or web pages into clean canonical Markdown and index them immediately.</p>
+          </div>
+        </header>
+
+        <div class="two-col">
+          <form id="upload-form" class="card form-card">
+            <h3>Upload Local Files</h3>
+            <p class="muted small">Supported: <code>.pdf</code>, <code>.epub</code>, <code>.mobi</code>, <code>.azw3</code>, <code>.doc</code>, <code>.docx</code>, <code>.rtf</code>, <code>.odt</code>, <code>.html</code>, <code>.txt</code>, <code>.md</code>, <code>.rst</code></p>
+
+            <label id="dropzone" class="dropzone" for="file-input">
+              <input id="file-input" type="file" multiple class="sr-only"
+                accept=".pdf,.epub,.mobi,.azw,.azw3,.doc,.docx,.rtf,.odt,.lit,.fb2,.html,.htm,.xhtml,.txt,.md,.markdown,.rst" />
+              <strong id="dropzone-title">Drop files here or click to browse</strong>
+              <span id="dropzone-sub" class="muted small">Multi-file batch upload supported</span>
+            </label>
+
+            <div class="form-grid">
+              <label>
+                <span>Category</span>
+                <select name="category" id="upload-category"></select>
+              </label>
+              <label>
+                <span>License</span>
+                <input name="license" type="text" value="local/user-provided" />
+              </label>
+              <label>
+                <span>Title override (single file)</span>
+                <input name="title" type="text" placeholder="Auto-detected if blank" />
+              </label>
+              <label>
+                <span>Author (optional)</span>
+                <input name="author" type="text" placeholder="Auto-detected if blank" />
+              </label>
+            </div>
+            <label>
+              <span>Tags (comma-separated)</span>
+              <input name="tags" type="text" placeholder="e.g. reference, python, textbook" />
+            </label>
+            <button type="submit" class="btn btn-primary">Upload, Convert &amp; Index</button>
+          </form>
+
+          <form id="url-form" class="card form-card">
+            <h3>Add by Web Address (URL)</h3>
+            <p class="muted small">Supports articles, GitHub blobs, direct PDF/EPUB/MD/TXT links, or bounded doc-site crawls.</p>
+
+            <label>
+              <span>URL</span>
+              <input id="url-input" type="url" placeholder="https://example.org/docs/guide.pdf" required />
+            </label>
+
+            <div class="form-grid">
+              <label>
+                <span>Mode</span>
+                <select id="url-mode">
+                  <option value="auto">Direct file / single page</option>
+                  <option value="crawl">Crawl docs prefix</option>
+                </select>
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="url-category"></select>
+              </label>
+              <label>
+                <span>Title (optional)</span>
+                <input id="url-title" type="text" placeholder="Auto-detected if blank" />
+              </label>
+              <label>
+                <span>License</span>
+                <input id="url-license" type="text" value="web/check-source" />
+              </label>
+            </div>
+
+            <div id="crawl-options" class="form-grid hidden">
+              <label>
+                <span>Max pages</span>
+                <input id="url-max-pages" type="number" min="1" max="200" value="25" />
+              </label>
+              <label>
+                <span>Allowed URL prefix (optional)</span>
+                <input id="url-prefix" type="url" placeholder="Defaults to parent path" />
+              </label>
+            </div>
+
+            <label>
+              <span>Tags (comma-separated)</span>
+              <input id="url-tags" type="text" placeholder="e.g. docs, networking, spec" />
+            </label>
+
+            <label class="checkbox-row">
+              <input id="url-save-catalog" type="checkbox" />
+              <span>Also save to <code>catalog/sources.yaml</code></span>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Fetch, Convert &amp; Index</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="view-library" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Indexed Library</h2>
+            <p>Canonical clean Markdown lives in <code>data/markdown/</code> and can be reindexed anytime.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="btn-reindex" class="btn btn-secondary">Reindex from Markdown</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input id="library-filter-text" type="search" placeholder="Search indexed documents&hellip;" />
+          <select id="library-filter-cat">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Format</th>
+                <th>Chunks</th>
+                <th>Tokens</th>
+                <th>License</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="library-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JOB LOG BAR -->
+      <section id="jobs-panel" class="jobs-panel hidden">
+        <div class="jobs-head">
+          <strong id="jobs-summary">Background Jobs</strong>
+          <button type="button" id="btn-toggle-jobs" class="btn btn-sm btn-ghost">Toggle Logs</button>
+        </div>
+        <div id="jobs-list" class="jobs-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MARKDOWN VIEWER DIALOG -->
+  <dialog id="md-dialog" class="md-dialog">
+    <div class="dialog-head">
+      <div>
+        <h3 id="md-dialog-title">Markdown Viewer</h3>
+        <p id="md-dialog-path" class="muted small"></p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-md-copy" class="btn btn-sm btn-ghost">Copy</button>
+        <button type="button" id="btn-md-close" class="btn btn-sm btn-primary">Close</button>
+      </div>
+    </div>
+    <pre id="md-dialog-body" class="md-pre"></pre>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

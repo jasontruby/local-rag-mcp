@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Nano Worker Bridge — local-rag-mcp</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="main" style="margin: 0 auto; max-width: 820px;">
+    <header class="view-header">
+      <div>
+        <h2>PC Gemini Nano Worker</h2>
+        <p>Keep this Chrome tab open on <strong>your host PC</strong> so your phone (over Tailscale) can run prompts on local Gemini Nano.</p>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn btn-ghost">Back to Library UI</a>
+      </div>
+    </header>
+
+    <div class="card form-card">
+      <div class="status-line">
+        <span class="dot" id="ws-dot"></span>
+        <strong id="ws-label">Connecting to local server&hellip;</strong>
+      </div>
+      <div class="status-line">
+        <span class="dot" id="nano-dot"></span>
+        <span id="nano-label">Checking Chrome Built-in AI&hellip;</span>
+      </div>
+      <div class="meta-pills">
+        <span class="pill" id="quota-pill">Quota: —</span>
+        <span class="pill" id="served-pill">Served: 0</span>
+        <span class="pill" id="busy-pill">Idle</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-prepare" class="btn btn-primary hidden">Prepare / Download Gemini Nano</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost">Reset Base Session</button>
+        <button type="button" id="btn-wakelock" class="btn btn-ghost">Keep Screen Awake</button>
+      </div>
+      <p class="muted small">
+        Note: This worker endpoint only accepts direct <code>127.0.0.1</code> connections—remote Tailscale devices can send prompts via the bridge, but cannot register as a worker.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="panel-head">
+        <h3>Bridge Activity Log</h3>
+        <button type="button" id="btn-clear-log" class="btn btn-sm btn-ghost">Clear</button>
+      </div>
+      <pre id="worker-log" class="md-pre" style="max-height: 360px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);"></pre>
+    </div>
+  </main>
+
+  <script src="/static/worker.js"></script>
+</body>
+</html>

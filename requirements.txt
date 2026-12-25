@@ -1,0 +1,27 @@
+# Core HTTP, parsing, and Markdown conversion
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
+markdownify>=0.13.0
+EbookLib>=0.18
+pymupdf>=1.24.0
+python-docx>=1.1.0
+tiktoken>=0.7.0
+PyYAML>=6.0.1
+numpy>=1.26.0
+
+# Web server & file uploads
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+# Testing
+pytest>=8.0.0
+
+# Local ONNX embeddings (no PyTorch required)
+fastembed>=0.4.0
+
+# MCP server & Gemini API function calling
+mcp>=1.9.0
+google-genai>=1.0.0
